@@ -30,7 +30,7 @@ func _check_gamepad_connection() -> void:
 		is_using_gamepad = connected
 
 func _process_mouse_look(delta: float) -> void:
-	if GameManager.current_state != GameManager.GameState.PLAYING:
+	if get_node("/root/GameManager").current_state != get_node("/root/GameManager").GameState.PLAYING:
 		return
 
 	var current_pos = get_viewport().get_mouse_position()
