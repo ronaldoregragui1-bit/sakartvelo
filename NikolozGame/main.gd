@@ -32,7 +32,7 @@ var story := [
 	"'Find your uncle in the next village. Keep moving, Niko.'",
 	"He promised he would return. He did not know when.",
 	"At the old stone bridge, a frightened soldier blocked the road.",
-	""Nobody passes," the soldier said. "Turn back."",
+	'"Nobody passes," the soldier said. "Turn back."',
 	"Nikoloz took a breath. He would not abandon the people waiting ahead."
 ]
 
