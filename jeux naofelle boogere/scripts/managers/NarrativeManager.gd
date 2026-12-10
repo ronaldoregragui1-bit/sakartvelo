@@ -41,25 +41,25 @@ var discovered_lore: Array[String] = []
 
 var CHAPTER_DATA = {
 	1: {
-		title: "The Spark",
-		objective: "Reach the old metro station",
-		starting_position: Vector3(0, 1, 0),
-		key_locations: ["apartment", "market_square", "metro_entrance"],
-		narrative_beats: ["wake_up", "radio_broadcast", "neighbor_knock", "escape_building", "market_crossing", "metro_descent"]
+		"title": "The Spark",
+		"objective": "Reach the old metro station",
+		"starting_position": Vector3(0, 1, 0),
+		"key_locations": ["apartment", "market_square", "metro_entrance"],
+		"narrative_beats": ["wake_up", "radio_broadcast", "neighbor_knock", "escape_building", "market_crossing", "metro_descent"]
 	},
 	2: {
-		title: "Underground",
-		objective: "Navigate the tunnels to the river",
-		starting_position: Vector3(-50, -10, 20),
-		key_locations: ["metro_tunnel", "maintenance_room", "collapsed_section", "river_access"],
-		narrative_beats: ["tunnel_walk", "stranger_encounter", "collapse_choice", "river_reached"]
+		"title": "Underground",
+		"objective": "Navigate the tunnels to the river",
+		"starting_position": Vector3(-50, -10, 20),
+		"key_locations": ["metro_tunnel", "maintenance_room", "collapsed_section", "river_access"],
+		"narrative_beats": ["tunnel_walk", "stranger_encounter", "collapse_choice", "river_reached"]
 	},
 	3: {
-		title: "The Crossing",
-		objective: "Cross the bridge before dawn",
-		starting_position: Vector3(-120, 5, 80),
-		key_locations: ["bridge_approach", "checkpoint", "bridge_mid", "far_shore"],
-		narrative_beats: ["bridge_approach", "checkpoint_stealth", "bridge_crossing", "dawn_escape"]
+		"title": "The Crossing",
+		"objective": "Cross the bridge before dawn",
+		"starting_position": Vector3(-120, 5, 80),
+		"key_locations": ["bridge_approach", "checkpoint", "bridge_mid", "far_shore"],
+		"narrative_beats": ["bridge_approach", "checkpoint_stealth", "bridge_crossing", "dawn_escape"]
 	}
 }
 
