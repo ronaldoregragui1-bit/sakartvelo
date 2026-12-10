@@ -1,0 +1,59 @@
+[gd_resource type="Environment" load_steps=2 format=3 uid="//env"]
+
+[sub_resource type="Sky" id="Sky"]
+radiance_size = 256
+mode = 2
+material = SubResource("Material")
+
+[sub_resource type="StandardMaterial3D" id="Material"]
+albedo_color = Color(0.15, 0.18, 0.25, 1)
+roughness = 1.0
+metallic = 0.0
+
+[resource]
+background_mode = 4
+background_sky = SubResource("Sky")
+background_energy = 0.3
+background_intensity = 0.5
+background_rotation = Vector3(0, 0, 0)
+fog_enabled = true
+fog_mode = 0
+fog_light_color = Color(0.3, 0.35, 0.45, 1)
+fog_light_energy = 0.8
+fog_density = 0.015
+fog_height = 0.0
+fog_height_density = 0.1
+fog_aerial_perspective = true
+fog_sun_amount = 0.5
+tonemap_mode = 1
+tonemap_exposure = 1.0
+tonemap_white = 1.0
+tonemap_auto_exposure = true
+tonemap_auto_exposure_max = 16.0
+tonemap_auto_exposure_min = 0.01
+tonemap_auto_exposure_speed = 1.0
+tonemap_auto_exposure_grey = 0.18
+adjustment_enabled = true
+adjustment_brightness = 0.0
+adjustment_contrast = 1.1
+adjustment_saturation = 0.9
+adjustment_color_correction = Color(1, 1, 1, 1)
+ssao_enabled = true
+ssao_intensity = 1.5
+ssao_radius = 2.0
+ssao_bias = 0.01
+ssao_quality = 1
+ssr_enabled = true
+ssr_max_steps = 64
+ssr_fade_in = 0.0
+ssr_fade_out = 2.0
+ssr_depth_tolerance = 0.1
+dof_blur_enabled = false
+glow_enabled = true
+glow_intensity = 0.6
+glow_strength = 0.8
+glow_bloom_threshold = 1.0
+glow_bloom_knee = 0.2
+glow_scale = 1.0
+glow_levels = 7
+glow_anamorphic_ratio = 0.0

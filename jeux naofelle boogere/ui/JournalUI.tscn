@@ -1,0 +1,58 @@
+[gd_scene load_steps=2 format=3 uid="//journal_ui"]
+
+[ext_resource type="Script" path="res://scripts/ui/JournalUI.gd" id="1"]
+
+[node name="JournalUI" type="CanvasLayer"]
+script = ExtResource("1")
+layer = 15
+visible = false
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+color = Color(0.02, 0.02, 0.04, 0.95)
+
+[node name="JournalContainer" type="HBoxContainer" parent="."]
+anchors_preset = 15
+offset_left = 50.0
+offset_top = 50.0
+offset_right = -50.0
+offset_bottom = -50.0
+
+[node name="Sidebar" type="VBoxContainer" parent="JournalContainer"]
+custom_minimum_size = Vector2(250, 0)
+theme_override_constants/separation = 4
+
+[node name="CategoryTabs" type="TabContainer" parent="Sidebar"]
+custom_minimum_size = Vector2(0, 40)
+
+[node name="MainTab" type="TabBar" parent="CategoryTabs"]
+tabs = ["Main", "Characters", "Lore"]
+
+[node name="EntriesList" type="ItemList" parent="Sidebar"]
+custom_minimum_size = Vector2(250, 0)
+theme_override_font_sizes/font_size = 14
+
+[node name="EntryContent" type="ScrollContainer" parent="JournalContainer"]
+custom_minimum_size = Vector2(600, 0)
+horizontal_scroll_mode = 0
+
+[node name="ContentLabel" type="RichTextLabel" parent="EntryContent"]
+custom_minimum_size = Vector2(580, 0)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 1
+bbcode_enabled = true
+
+[node name="CloseHint" type="Label" parent="."]
+anchors_preset = 9
+offset_left = -300.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 50.0
+text = "[J] or [ESC] to close"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)

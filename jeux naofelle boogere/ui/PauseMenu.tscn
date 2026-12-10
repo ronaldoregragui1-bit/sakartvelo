@@ -1,0 +1,63 @@
+[gd_scene load_steps=2 format=3 uid="//pause_menu"]
+
+[ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="1"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+script = ExtResource("1")
+layer = 25
+visible = false
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+color = Color(0, 0, 0, 0.8)
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 5
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 150.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Title" type="Label" parent="VBoxContainer"]
+text = "PAUSED"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.95, 0.85, 0.65, 1)
+
+[node name="ResumeBtn" type="Button" parent="VBoxContainer"]
+text = "RESUME"
+custom_minimum_size = Vector2(200, 50)
+theme_override_font_sizes/font_size = 20
+
+[node name="SettingsBtn" type="Button" parent="VBoxContainer"]
+text = "SETTINGS"
+custom_minimum_size = Vector2(200, 50)
+theme_override_font_sizes/font_size = 20
+
+[node name="SaveBtn" type="Button" parent="VBoxContainer"]
+text = "SAVE GAME"
+custom_minimum_size = Vector2(200, 50)
+theme_override_font_sizes/font_size = 20
+
+[node name="LoadBtn" type="Button" parent="VBoxContainer"]
+text = "LOAD GAME"
+custom_minimum_size = Vector2(200, 50)
+theme_override_font_sizes/font_size = 20
+
+[node name="MainMenuBtn" type="Button" parent="VBoxContainer"]
+text = "MAIN MENU"
+custom_minimum_size = Vector2(200, 50)
+theme_override_font_sizes/font_size = 20
+
+[node name="QuitBtn" type="Button" parent="VBoxContainer"]
+text = "QUIT TO DESKTOP"
+custom_minimum_size = Vector2(200, 50)
+theme_override_font_sizes/font_size = 20

@@ -1,0 +1,203 @@
+[gd_scene load_steps=3 format=3 uid="//main_menu"]
+
+[ext_resource type="Script" path="res://scripts/ui/MainMenu.gd" id="1"]
+
+[node name="MainMenu" type="Control"]
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+color = Color(0.02, 0.02, 0.04, 1)
+
+[node name="Vignette" type="TextureRect" parent="."]
+anchors_preset = 15
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+texture = ExtResource("2")
+modulate = Color(0, 0, 0, 0.6)
+
+[node name="TitleContainer" type="VBoxContainer" parent="."]
+anchors_preset = 5
+offset_left = -400.0
+offset_top = -200.0
+offset_right = 400.0
+offset_bottom = -50.0
+alignment = 1
+
+[node name="Title" type="Label" parent="TitleContainer"]
+text = "ESCAPE FROM KAVKASIA"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 48
+theme_override_colors/font_color = Color(0.95, 0.85, 0.65, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 2
+
+[node name="Subtitle" type="Label" parent="TitleContainer"]
+text = "A Narrative Survival Experience"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.7, 0.6, 0.5, 1)
+
+[node name="MenuButtons" type="VBoxContainer" parent="."]
+anchors_preset = 5
+offset_left = -200.0
+offset_top = 50.0
+offset_right = 200.0
+offset_bottom = 250.0
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="NewGameBtn" type="Button" parent="MenuButtons"]
+text = "NEW GAME"
+custom_minimum_size = Vector2(0, 50)
+theme_override_font_sizes/font_size = 24
+
+[node name="ContinueBtn" type="Button" parent="MenuButtons"]
+text = "CONTINUE"
+custom_minimum_size = Vector2(0, 50)
+theme_override_font_sizes/font_size = 24
+disabled = true
+
+[node name="SettingsBtn" type="Button" parent="MenuButtons"]
+text = "SETTINGS"
+custom_minimum_size = Vector2(0, 50)
+theme_override_font_sizes/font_size = 24
+
+[node name="CreditsBtn" type="Button" parent="MenuButtons"]
+text = "CREDITS"
+custom_minimum_size = Vector2(0, 50)
+theme_override_font_sizes/font_size = 24
+
+[node name="QuitBtn" type="Button" parent="MenuButtons"]
+text = "QUIT"
+custom_minimum_size = Vector2(0, 50)
+theme_override_font_sizes/font_size = 24
+
+[node name="VersionLabel" type="Label" parent="."]
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 300.0
+offset_bottom = 50.0
+text = "v1.0.0 - Prototype"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+
+[node name="SettingsPanel" type="Panel" parent="."]
+anchors_preset = 15
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+visible = false
+
+[node name="SettingsContent" type="VBoxContainer" parent="SettingsPanel"]
+anchors_preset = 5
+offset_left = -300.0
+offset_top = -250.0
+offset_right = 300.0
+offset_bottom = 250.0
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="SettingsTitle" type="Label" parent="SettingsContent"]
+text = "SETTINGS"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 36
+
+[node name="AudioSection" type="VBoxContainer" parent="SettingsContent"]
+theme_override_constants/separation = 10
+
+[node name="AudioTitle" type="Label" parent="AudioSection"]
+text = "AUDIO"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="MasterVolume" type="HSlider" parent="AudioSection"]
+custom_minimum_size = Vector2(400, 30)
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+
+[node name="MusicVolume" type="HSlider" parent="AudioSection"]
+custom_minimum_size = Vector2(400, 30)
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+
+[node name="SFXVolume" type="HSlider" parent="AudioSection"]
+custom_minimum_size = Vector2(400, 30)
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+
+[node name="GameplaySection" type="VBoxContainer" parent="SettingsContent"]
+theme_override_constants/separation = 10
+
+[node name="GameplayTitle" type="Label" parent="GameplaySection"]
+text = "GAMEPLAY"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="MouseSensitivity" type="HSlider" parent="GameplaySection"]
+custom_minimum_size = Vector2(400, 30)
+min_value = 0.2
+max_value = 3.0
+step = 0.05
+
+[node name="InvertY" type="CheckBox" parent="GameplaySection"]
+text = "Invert Y-Axis"
+
+[node name="Subtitles" type="CheckBox" parent="GameplaySection"]
+text = "Subtitles"
+button_pressed = true
+
+[node name="CloseSettingsBtn" type="Button" parent="SettingsContent"]
+text = "BACK"
+custom_minimum_size = Vector2(200, 40)
+theme_override_font_sizes/font_size = 20
+
+[node name="CreditsPanel" type="Panel" parent="."]
+anchors_preset = 15
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+visible = false
+
+[node name="CreditsContent" type="VBoxContainer" parent="CreditsPanel"]
+anchors_preset = 5
+offset_left = -400.0
+offset_top = -300.0
+offset_right = 400.0
+offset_bottom = 300.0
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="CreditsTitle" type="Label" parent="CreditsContent"]
+text = "CREDITS"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 36
+
+[node name="CreditsText" type="Label" parent="CreditsContent"]
+text = "Escape from Kavkasia\n\nConcept & Design: Naofelle Boogere\nEngine: Godot 4\n\nInspired by the events of August 2008\nDedicated to those who endured\n\nSpecial thanks to the Godot community"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 1
+
+[node name="CloseCreditsBtn" type="Button" parent="CreditsContent"]
+text = "BACK"
+custom_minimum_size = Vector2(200, 40)
+theme_override_font_sizes/font_size = 20

@@ -1,0 +1,56 @@
+[gd_scene load_steps=2 format=3 uid="//dialogue_ui"]
+
+[ext_resource type="Script" path="res://scripts/ui/DialogueUI.gd" id="1"]
+
+[node name="DialogueUI" type="CanvasLayer"]
+script = ExtResource("1")
+layer = 20
+visible = false
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+color = Color(0, 0, 0, 0.85)
+
+[node name="DialoguePanel" type="Panel" parent="."]
+anchors_preset = 8
+offset_left = 100.0
+offset_top = 450.0
+offset_right = -100.0
+offset_bottom = -50.0
+
+[node name="Content" type="VBoxContainer" parent="DialoguePanel"]
+theme_override_constants/separation = 16
+theme_override_constants/content_margin_left = 24
+theme_override_constants/content_margin_right = 24
+theme_override_constants/content_margin_top = 24
+theme_override_constants/content_margin_bottom = 24
+
+[node name="CharacterName" type="Label" parent="Content"]
+text = "NIKO"
+horizontal_alignment = 0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.95, 0.85, 0.65, 1)
+
+[node name="DialogueText" type="Label" parent="Content"]
+text = "Dialogue text appears here..."
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+autowrap_mode = 1
+custom_minimum_size = Vector2(0, 120)
+
+[node name="ChoicesContainer" type="VBoxContainer" parent="Content"]
+theme_override_constants/separation = 8
+visible = false
+
+[node name="ContinueHint" type="Label" parent="Content"]
+text = "▼ Click or press [E] to continue"
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+visible = false

@@ -1,0 +1,126 @@
+[application]
+
+config/name="Escape from Kavkasia"
+config/icon="res://assets/icon.png"
+config/main_scene="res://scenes/main.tscn"
+run/low_processor_mode_sleep_usec=0
+
+[autoload]
+
+GameManager="res://scripts/managers/GameManager.gd"
+NarrativeManager="res://scripts/managers/NarrativeManager.gd"
+AudioManager="res://scripts/managers/AudioManager.gd"
+SaveManager="res://scripts/managers/SaveManager.gd"
+InputManager="res://scripts/managers/InputManager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/resizable=true
+window/title="Escape from Kavkasia"
+rendering/quality/shadows/quality="high"
+rendering/environment/defaults/default_clear_color=Color(0.05, 0.05, 0.08, 1)
+
+[input]
+
+move_forward={
+"deadzone": 0.5,
+"events": [
+{"type": "Key", "keycode": "W", "physical_keycode": 26},
+{"type": "JoyAxis", "axis": 1, "axis_value": -1}
+]
+}
+move_backward={
+"deadzone": 0.5,
+"events": [
+{"type": "Key", "keycode": "S", "physical_keycode": 22},
+{"type": "JoyAxis", "axis": 1, "axis_value": 1}
+]
+}
+move_left={
+"deadzone": 0.5,
+"events": [
+{"type": "Key", "keycode": "A", "physical_keycode": 4},
+{"type": "JoyAxis", "axis": 0, "axis_value": -1}
+]
+}
+move_right={
+"deadzone": 0.5,
+"events": [
+{"type": "Key", "keycode": "D", "physical_keycode": 7},
+{"type": "JoyAxis", "axis": 0, "axis_value": 1}
+]
+}
+sprint={
+"deadzone": 0.5,
+"events": [
+{"type": "Key", "keycode": "SHIFT", "physical_keycode": 42},
+{"type": "JoyButton", "button": 13}
+]
+}
+crouch={
+"deadzone": 0.5,
+"events": [
+{"type": "Key", "keycode": "CTRL", "physical_keycode": 29},
+{"type": "JoyButton", "button": 14}
+]
+}
+interact={
+"deadzone": 0.5,
+"events": [
+{"type": "Key", "keycode": "E", "physical_keycode": 8},
+{"type": "JoyButton", "button": 0}
+]
+}
+jump={
+"deadzone": 0.5,
+"events": [
+{"type": "Key", "keycode": "SPACE", "physical_keycode": 57},
+{"type": "JoyButton", "button": 1}
+]
+}
+pause={
+"deadzone": 0.5,
+"events": [
+{"type": "Key", "keycode": "ESCAPE", "physical_keycode": 1},
+{"type": "JoyButton", "button": 9}
+]
+}
+journal={
+"deadzone": 0.5,
+"events": [
+{"type": "Key", "keycode": "J", "physical_keycode": 36},
+{"type": "JoyButton", "button": 4}
+]
+}
+camera_orbit={
+"deadzone": 0.5,
+"events": [
+{"type": "JoyAxis", "axis": 2, "axis_value": 1},
+{"type": "JoyAxis", "axis": 3, "axis_value": 1}
+]
+}
+
+[physics]
+
+common/physics_ticks_per_second=60
+3d/physics/active_soft_world=false
+
+[rendering]
+
+rendering/quality/reflections/ssr/enabled=true
+rendering/quality/shadow_atlas/size=4096
+rendering/quality/canvas_textures/default_texture_filter="nearest"
+rendering/environment/defaults/default_environment="res://environments/WorldEnvironment.tres"
+
+[android]
+
+modules="org/godotengine/godot/GodotCamera,org/godotengine/godot/GodotLocation,org/godotengine/godot/GodotAudio,org/godotengine/godot/GodotVibration,org/godotengine/godot/GodotMidi,org/godotengine/godot/GodotNFC,org/godotengine/godot/GodotNetwork,org/godotengine/godot/GodotOpenXR,org/godotengine/godot/GodotARCore,org/godotengine/godot/GodotAdMob,org/godotengine/godot/GodotFirebase,org/godotengine/godot/GodotIAP,org/godotengine/godot/GodotPlayGames,org/godotengine/godot/GodotThread"
+permissions="android.permission.INTERNET,android.permission.ACCESS_NETWORK_STATE,android.permission.ACCESS_WIFI_STATE,android.permission.WRITE_EXTERNAL_STORAGE,android.permission.READ_EXTERNAL_STORAGE,android.permission.VIBRATE,android.permission.FOREGROUND_SERVICE,android.permission.WAKE_LOCK"
+features="android.hardware.touchscreen,android.hardware.screen.portrait,android.hardware.screen.landscape"
+export_presets=[{"name": "Android", "platform": "Android", "runnable": true, "export_path": "builds/EscapeFromKavkasia.apk", "export_filter": "all_resources", "include_filter": "", "exclude_filter": "*.git/*,*.import/*,*.uid,builds/*,.godot/*,*.tscn.bak,*.gitignore", "custom_template_release": "", "custom_template_debug": "", "architecture": "arm64", "script_encryption_key": "", "force_32bits": false, "generate_keystore": false, "keystore_path": "", "keystore_password": "", "keystore_alias": "", "keystore_alias_password": "", "min_sdk": 24, "target_sdk": 34, "max_sdk": 0, "package_name": "com.naofelle.escapefromkavkasia", "version_code": 1, "version_name": "1.0.0", "app_name": "Escape from Kavkasia", "permissions": "android.permission.INTERNET,android.permission.ACCESS_NETWORK_STATE,android.permission.ACCESS_WIFI_STATE,android.permission.VIBRATE,android.permission.FOREGROUND_SERVICE,android.permission.WAKE_LOCK", "features": "android.hardware.touchscreen,android.hardware.screen.portrait,android.hardware.screen.landscape", "orientation": "landscape", "gles3": true, "vram_compression": "etc2", "export_filter": "all_resources"}]
+
+[scene_format]
+
+use_global_coordinates=false
