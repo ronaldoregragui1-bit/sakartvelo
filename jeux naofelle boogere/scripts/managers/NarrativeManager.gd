@@ -39,7 +39,7 @@ var dialogue_stack: Array[Dictionary] = []
 var journal: Dictionary = {}
 var discovered_lore: Array[String] = []
 
-const CHAPTER_DATA = {
+var CHAPTER_DATA = {
 	1: {
 		title: "The Spark",
 		objective: "Reach the old metro station",
@@ -79,8 +79,8 @@ func _initialize_journal() -> void:
 func start_chapter(chapter: int) -> void:
 	var data = CHAPTER_DATA.get(chapter, {})
 	if data:
-		GameManager.current_objective = data.objective
-		GameManager.objective_updated.emit(data.objective)
+		get_node("/root/GameManager").current_objective = data.objective
+		get_node("/root/GameManager").objective_updated.emit(data.objective)
 		_play_chapter_intro(chapter)
 
 func _play_chapter_intro(chapter: int) -> void:
@@ -126,7 +126,7 @@ func _build_dialogue_chain(data: Array[Dictionary]) -> Array[DialogueNode]:
 func start_dialogue(dialogue_nodes: Array[DialogueNode]) -> void:
 	current_dialogue = dialogue_nodes
 	current_node_index = 0
-	GameManager.change_state(GameManager.GameState.DIALOGUE)
+	get_node("/root/GameManager").change_state(get_node("/root/GameManager").GameState.DIALOGUE)
 	_advance_dialogue()
 
 func _advance_dialogue() -> void:
@@ -163,15 +163,15 @@ func _apply_effect(effect: Dictionary) -> void:
 	if effect.has("discover_lore"):
 		discover_lore(effect.discover_lore)
 	if effect.has("set_objective"):
-		GameManager.set_objective(effect.set_objective)
+		get_node("/root/GameManager").set_objective(effect.set_objective)
 	if effect.has("advance_chapter"):
-		GameManager.advance_chapter()
+		get_node("/root/GameManager").advance_chapter()
 
 func end_dialogue() -> void:
 	current_dialogue = []
 	current_node_index = 0
-	if GameManager.current_state == GameManager.GameState.DIALOGUE:
-		GameManager.change_state(GameManager.GameState.PLAYING)
+	if get_node("/root/GameManager").current_state == get_node("/root/GameManager").GameState.DIALOGUE:
+		get_node("/root/GameManager").change_state(get_node("/root/GameManager").GameState.PLAYING)
 	dialogue_ended.emit()
 
 func unlock_journal_entry(entry_id: String) -> void:
@@ -179,14 +179,14 @@ func unlock_journal_entry(entry_id: String) -> void:
 		journal[entry_id].unlocked = true
 		journal[entry_id].timestamp = Time.get_unix_time_from_system()
 		journal_entry_added.emit(entry_id)
-		SaveManager.save_journal(journal)
+		get_node("/root/SaveManager").save_journal(journal)
 
 func discover_lore(lore_id: String) -> void:
 	if lore_id not in discovered_lore:
 		discovered_lore.append(lore_id)
 		lore_discovered.emit(lore_id)
 		unlock_journal_entry("lore_" + lore_id.to_lower())
-		SaveManager.save_lore(discovered_lore)
+		get_node("/root/SaveManager").save_lore(discovered_lore)
 
 func get_journal_entries(category: String = "") -> Array[JournalEntry]:
 	var entries: Array[JournalEntry] = []
@@ -201,4 +201,4 @@ func add_character_note(name: String, note: String) -> void:
 		if entry.content != "":
 			entry.content += "\n\n---\n\n"
 		entry.content += "**" + name + "**: " + note
-		SaveManager.save_journal(journal)
+		get_node("/root/SaveManager").save_journal(journal)
