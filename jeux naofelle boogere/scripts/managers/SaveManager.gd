@@ -1,7 +1,5 @@
 extends Node
 
-class_name SaveManager
-
 signal save_completed(slot: int, success: bool)
 signal load_completed(slot: int, success: bool)
 
@@ -199,7 +197,7 @@ func _save_to_slot(slot: int, data: Dictionary) -> void:
 func _load_from_slot(slot: int) -> Dictionary:
 	var path = "user://saves/save_slot_" + str(slot) + ".save"
 	if not FileAccess.file_exists(path):
-		return null
+		return {}
 
 	var file = FileAccess.open(path, FileAccess.READ)
 	if file:
@@ -208,7 +206,7 @@ func _load_from_slot(slot: int) -> Dictionary:
 		var result = JSON.parse_string(json)
 		if result is Dictionary:
 			return result
-	return null
+	return {}
 
 func _get_latest_save_slot() -> int:
 	var latest_slot = -1
@@ -262,3 +260,11 @@ func delete_save(slot: int) -> void:
 	var path = "user://saves/save_slot_" + str(slot) + ".save"
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(path)
+
+func save_journal(_journal: Dictionary) -> void:
+	# Journal data is included in the next normal save/autosave.
+	pass
+
+func save_lore(_lore: Array[String]) -> void:
+	# Lore discoveries are included in the next normal save/autosave.
+	pass
