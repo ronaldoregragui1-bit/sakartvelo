@@ -16,7 +16,6 @@ jobs:
       image: barichello/godot-ci:4.3
     env:
       GODOT_VERSION: "4.3"
-      PROJECT_DIR: "jeux naofelle boogere"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -41,12 +40,13 @@ jobs:
           sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
       - name: Import Godot project
-        working-directory: jeux naofelle boogere
-        run: godot --headless --editor --path . --import --quit
+        run: |
+          cd "jeux naofelle boogere"
+          godot --headless --editor --path . --import --quit
 
       - name: Export Android APK
-        working-directory: jeux naofelle boogere
         run: |
+          cd "jeux naofelle boogere"
           mkdir -p builds
           godot --headless --path . --verbose --export-debug "Android" builds/EscapeFromKavkasia.apk
 
