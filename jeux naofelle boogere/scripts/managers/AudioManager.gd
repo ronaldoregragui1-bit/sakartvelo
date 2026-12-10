@@ -209,7 +209,7 @@ func set_ambient_volume(vol: float) -> void:
 static func linear_to_db(linear: float) -> float:
 	if linear <= 0.0:
 		return -80.0
-	return 20.0 * log10(linear)
+	return 20.0 * (log(linear) / log(10.0))
 
 static func db_to_linear(db: float) -> float:
 	return pow(10.0, db / 20.0)
