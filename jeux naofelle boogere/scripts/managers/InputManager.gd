@@ -98,15 +98,12 @@ func get_gamepad_movement() -> Vector2:
 	if not is_using_gamepad:
 		return Vector2.ZERO
 
-	var left_stick = Input.get_joy_axis(0, 0)
-	var right_stick = Input.get_joy_axis(0, 1)
+	var left_stick = Vector2(Input.get_joy_axis(0, 0), Input.get_joy_axis(0, 1))
 
 	if left_stick.length() < gamepad_deadzone:
 		left_stick = Vector2.ZERO
-	if right_stick.length() < gamepad_deadzone:
-		right_stick = Vector2.ZERO
 
-	return left_stick * gamepad_sensitivity, right_stick * gamepad_sensitivity
+	return left_stick * gamepad_sensitivity
 
 func get_gamepad_look() -> Vector2:
 	if not is_using_gamepad:
