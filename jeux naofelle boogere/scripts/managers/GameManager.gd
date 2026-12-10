@@ -1,7 +1,5 @@
 extends Node
 
-class_name GameManager
-
 signal game_state_changed(state: GameState)
 signal chapter_changed(chapter: int)
 signal objective_updated(objective: String)
@@ -17,7 +15,7 @@ var player: CharacterBody3D
 var current_checkpoint: Node3D
 
 func _ready() -> void:
-	_save_manager.load_game()
+	SaveManager.load_game()
 
 func change_state(new_state: GameState) -> void:
 	if current_state == new_state:
@@ -45,7 +43,7 @@ func start_new_game() -> void:
 	change_state(GameState.PLAYING)
 	chapter_changed.emit(current_chapter)
 	objective_updated.emit(current_objective)
-	_save_manager.new_game()
+	SaveManager.new_game()
 	NarrativeManager.start_chapter(current_chapter)
 
 func continue_game() -> void:
@@ -57,13 +55,13 @@ func continue_game() -> void:
 func set_objective(objective: String) -> void:
 	current_objective = objective
 	objective_updated.emit(objective)
-	_save_manager.save_checkpoint(current_chapter, current_objective, player.global_position if player else Vector3.ZERO)
+	SaveManager.save_checkpoint(current_chapter, current_objective, player.global_position if player else Vector3.ZERO)
 
 func advance_chapter() -> void:
 	current_chapter += 1
 	chapter_changed.emit(current_chapter)
 	NarrativeManager.start_chapter(current_chapter)
-	_save_manager.save_checkpoint(current_chapter, current_objective, player.global_position if player else Vector3.ZERO)
+	SaveManager.save_checkpoint(current_chapter, current_objective, player.global_position if player else Vector3.ZERO)
 
 func trigger_game_over(reason: String) -> void:
 	change_state(GameState.GAME_OVER)
