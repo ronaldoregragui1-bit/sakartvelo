@@ -1,14 +1,11 @@
 extends Node
 
-class_name NarrativeManager
-
 signal dialogue_started(dialogue_id: String)
 signal dialogue_line(character: String, text: String, portrait: Texture2D, choices: Array[Dictionary])
 signal dialogue_ended()
 signal journal_entry_added(entry_id: String)
 signal lore_discovered(lore_id: String)
 
-@tool
 class DialogueNode:
 	var id: String
 	var character: String
@@ -19,7 +16,6 @@ class DialogueNode:
 	var effects: Dictionary = {}
 	var next_node: String = ""
 
-@tool
 class JournalEntry:
 	var id: String
 	var title: String
@@ -27,6 +23,15 @@ class JournalEntry:
 	var category: String = "main"
 	var unlocked: bool = false
 	var timestamp: int = 0
+
+	func setup(entry_id: String, entry_title: String, entry_content: String, entry_category: String, is_unlocked: bool, entry_timestamp: int):
+		id = entry_id
+		title = entry_title
+		content = entry_content
+		category = entry_category
+		unlocked = is_unlocked
+		timestamp = entry_timestamp
+		return self
 
 var current_dialogue: Array[DialogueNode] = []
 var current_node_index: int = 0
