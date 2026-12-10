@@ -74,7 +74,8 @@ func _save_settings() -> void:
 	config.set_value("audio", "ambient_volume", ambient_volume)
 	config.save("user://settings.cfg")
 
-func _apply_volumes() -> var audio_server = AudioServer
+func _apply_volumes() -> void:
+	var audio_server = AudioServer
 	audio_server.set_bus_volume_db(AudioServer.get_bus_index("Master"), linear_to_db(master_volume))
 	audio_server.set_bus_volume_db(AudioServer.get_bus_index("Music"), linear_to_db(music_volume))
 	audio_server.set_bus_volume_db(AudioServer.get_bus_index("SFX"), linear_to_db(sfx_volume))
