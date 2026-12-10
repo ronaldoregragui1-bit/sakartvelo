@@ -111,18 +111,18 @@ func _apply_save_data(data: Dictionary) -> void:
 
 func _create_empty_save() -> Dictionary:
 	return {
-		version: SAVE_VERSION,
-		playtime: 0,
-		chapter: 1,
-		objective: "",
-		position: Vector3.ZERO,
-		rotation: 0,
-		inventory: {},
-		journal: {},
-		discovered_lore: [],
-		game_flags: {},
-		settings: {},
-		timestamp: 0
+		"version": SAVE_VERSION,
+		"playtime": 0,
+		"chapter": 1,
+		"objective": "",
+		"position": Vector3.ZERO,
+		"rotation": 0,
+		"inventory": {},
+		"journal": {},
+		"discovered_lore": [],
+		"game_flags": {},
+		"settings": {},
+		"timestamp": 0
 	}
 
 func _serialize_inventory() -> Dictionary:
@@ -139,8 +139,8 @@ func _serialize_journal() -> Dictionary:
 		var entry = NarrativeManager.journal[key]
 		if entry.unlocked:
 			journal_data[key] = {
-				unlocked: entry.unlocked,
-				timestamp: entry.timestamp
+				"unlocked": entry.unlocked,
+				"timestamp": entry.timestamp
 			}
 	return journal_data
 
@@ -237,11 +237,11 @@ func _migrate_save(data: Dictionary) -> Dictionary:
 func get_save_info(slot: int) -> Dictionary:
 	var path = "user://saves/save_slot_" + str(slot) + ".save"
 	if not FileAccess.file_exists(path):
-		return {empty: true}
+		return {"empty": true}
 
 	var file = FileAccess.open(path, FileAccess.READ)
 	if not file:
-		return {empty: true}
+		return {"empty": true}
 
 	var json = file.get_as_text()
 	file.close()
@@ -249,14 +249,14 @@ func get_save_info(slot: int) -> Dictionary:
 
 	if data is Dictionary:
 		return {
-			empty: false,
-			chapter: data.get("chapter", 1),
-			objective: data.get("objective", ""),
-			playtime: data.get("playtime", 0),
-			timestamp: data.get("timestamp", 0),
-			version: data.get("version", 0)
+			"empty": false,
+			"chapter": data.get("chapter", 1),
+			"objective": data.get("objective", ""),
+			"playtime": data.get("playtime", 0),
+			"timestamp": data.get("timestamp", 0),
+			"version": data.get("version", 0)
 		}
-	return {empty: true}
+	return {"empty": true}
 
 func delete_save(slot: int) -> void:
 	var path = "user://saves/save_slot_" + str(slot) + ".save"
