@@ -1,7 +1,5 @@
 extends Node
 
-class_name AudioManager
-
 @export var master_volume: float = 1.0
 @export var music_volume: float = 0.7
 @export var sfx_volume: float = 1.0
@@ -45,7 +43,6 @@ func _create_players() -> void:
 	ambient_player.bus = "Ambient"
 	ambient_player.autoplay = false
 	ambient_player.stream = load("res://assets/audio/ambient/city_ambience.ogg") if ResourceLoader.exists("res://assets/audio/ambient/city_ambience.ogg") else null
-	ambient_player.loop = true
 	add_child(ambient_player)
 
 	for i in range(MAX_SFX_CHANNELS):
