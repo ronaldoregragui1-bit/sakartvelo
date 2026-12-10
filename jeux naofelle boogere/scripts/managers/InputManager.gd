@@ -1,7 +1,5 @@
 extends Node
 
-class_name InputManager
-
 signal action_pressed(action: String)
 signal action_released(action: String)
 signal axis_changed(action: String, value: float)
@@ -85,7 +83,7 @@ func get_action_strength(action: String) -> float:
 func get_movement_vector() -> Vector2:
 	var x = Input.get_action_strength("move_right") - Input.get_action_strength("move_left")
 	var y = Input.get_action_strength("move_backward") - Input.get_action_strength("move_forward")
-	return Vector2(x, y).clamp(1.0)
+	return Vector2(x, y).limit_length(1.0)
 
 func get_camera_rotation() -> Vector2:
 	var x = axis_states.get("mouse_x", 0.0)
