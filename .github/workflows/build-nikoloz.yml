@@ -1,0 +1,45 @@
+name: Build NIKOLOZ Android APK
+
+on:
+  push:
+    paths:
+      - "NikolozGame/**"
+      - ".github/workflows/build-nikoloz.yml"
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Prepare export templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates ~/.config
+          if [ -d /root/.config/godot ]; then cp -a /root/.config/godot ~/.config/; fi
+          if [ -d "/root/.local/share/godot/export_templates/4.3.stable" ]; then cp -a "/root/.local/share/godot/export_templates/4.3.stable" ~/.local/share/godot/export_templates/; fi
+      - name: Install Android SDK
+        run: |
+          export ANDROID_HOME=/usr/lib/android-sdk
+          export ANDROID_SDK_ROOT=/usr/lib/android-sdk
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - name: Import project
+        run: godot --headless --editor --path NikolozGame --import --quit
+      - name: Export APK
+        run: |
+          mkdir -p NikolozGame/builds
+          godot --headless --path NikolozGame --verbose --export-debug "Android" NikolozGame/builds/Nikoloz.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NIKOLOZ-Android-APK
+          path: NikolozGame/builds/Nikoloz.apk
+          if-no-files-found: error
+          retention-days: 14
