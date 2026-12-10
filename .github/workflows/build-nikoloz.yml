@@ -20,23 +20,44 @@ jobs:
       - uses: actions/checkout@v4
         with:
           lfs: true
-      - name: Prepare export templates
+
+      - name: Install Android build environment
         run: |
-          mkdir -p ~/.local/share/godot/export_templates ~/.config
-          if [ -d /root/.config/godot ]; then cp -a /root/.config/godot ~/.config/; fi
-          if [ -d "/root/.local/share/godot/export_templates/4.3.stable" ]; then cp -a "/root/.local/share/godot/export_templates/4.3.stable" ~/.local/share/godot/export_templates/; fi
-      - name: Install Android SDK
-        run: |
+          apt-get update
+          apt-get install -y openjdk-17-jdk
           export ANDROID_HOME=/usr/lib/android-sdk
           export ANDROID_SDK_ROOT=/usr/lib/android-sdk
           yes | sdkmanager --licenses
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
-      - name: Import project
-        run: godot --headless --editor --path NikolozGame --import --quit
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          java -version
+          test -d /usr/lib/android-sdk/platforms/android-34
+          test -d /usr/lib/android-sdk/build-tools/34.0.0
+
+      - name: Configure Godot Android paths and export templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates ~/.config/godot
+          if [ -d /root/.config/godot ]; then cp -a /root/.config/godot/. ~/.config/godot/; fi
+          if [ -d "/root/.local/share/godot/export_templates/4.3.stable" ]; then
+            cp -a "/root/.local/share/godot/export_templates/4.3.stable" ~/.local/share/godot/export_templates/
+          fi
+          cat > ~/.config/godot/editor_settings-4.tres <<'EOF'
+          [resource]
+          resource_name = "EditorSettings"
+          export/android/android_sdk_path = "/usr/lib/android-sdk"
+          export/android/java_sdk_path = "/usr/lib/jvm/java-17-openjdk-amd64"
+          EOF
+          test -d ~/.local/share/godot/export_templates/4.3.stable
+
+      - name: Validate project import
+        run: |
+          godot --headless --editor --path NikolozGame --import --quit
+
       - name: Export APK
         run: |
           mkdir -p NikolozGame/builds
           godot --headless --path NikolozGame --verbose --export-debug "Android" NikolozGame/builds/Nikoloz.apk
+          test -s NikolozGame/builds/Nikoloz.apk
+
       - uses: actions/upload-artifact@v4
         with:
           name: NIKOLOZ-Android-APK
