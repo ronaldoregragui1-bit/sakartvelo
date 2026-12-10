@@ -75,37 +75,37 @@ func _collect_save_data() -> Dictionary:
 	var data = _create_empty_save()
 
 	data.playtime = Time.get_ticks_msec() / 1000.0
-	data.chapter = GameManager.current_chapter
-	data.objective = GameManager.current_objective
+	data.chapter = get_node("/root/GameManager").current_chapter
+	data.objective = get_node("/root/GameManager").current_objective
 
-	if GameManager.player:
-		data.position = GameManager.player.global_position
-		data.rotation = GameManager.player.rotation.y
+	if get_node("/root/GameManager").player:
+		data.position = get_node("/root/GameManager").player.global_position
+		data.rotation = get_node("/root/GameManager").player.rotation.y
 
 	data.inventory = _serialize_inventory()
 	data.journal = _serialize_journal()
-	data.discovered_lore = NarrativeManager.discovered_lore
+	data.discovered_lore = get_node("/root/NarrativeManager").discovered_lore
 	data.game_flags = _serialize_game_flags()
 	data.settings = _serialize_settings()
 
 	return data
 
 func _apply_save_data(data: Dictionary) -> void:
-	GameManager.current_chapter = data.chapter
-	GameManager.current_objective = data.objective
+	get_node("/root/GameManager").current_chapter = data.chapter
+	get_node("/root/GameManager").current_objective = data.objective
 
-	if GameManager.player:
-		GameManager.player.global_position = data.position
-		GameManager.player.rotation.y = data.rotation
+	if get_node("/root/GameManager").player:
+		get_node("/root/GameManager").player.global_position = data.position
+		get_node("/root/GameManager").player.rotation.y = data.rotation
 
 	_deserialize_inventory(data.inventory)
 	_deserialize_journal(data.journal)
-	NarrativeManager.discovered_lore = data.discovered_lore
+	get_node("/root/NarrativeManager").discovered_lore = data.discovered_lore
 	_deserialize_game_flags(data.game_flags)
 	_deserialize_settings(data.settings)
 
-	GameManager.chapter_changed.emit(GameManager.current_chapter)
-	GameManager.objective_updated.emit(GameManager.current_objective)
+	get_node("/root/GameManager").chapter_changed.emit(get_node("/root/GameManager").current_chapter)
+	get_node("/root/GameManager").objective_updated.emit(get_node("/root/GameManager").current_objective)
 
 func _create_empty_save() -> Dictionary:
 	return {
@@ -133,8 +133,8 @@ func _deserialize_inventory(data: Dictionary) -> void:
 
 func _serialize_journal() -> Dictionary:
 	var journal_data = {}
-	for key in NarrativeManager.journal:
-		var entry = NarrativeManager.journal[key]
+	for key in get_node("/root/NarrativeManager").journal:
+		var entry = get_node("/root/NarrativeManager").journal[key]
 		if entry.unlocked:
 			journal_data[key] = {
 				"unlocked": entry.unlocked,
@@ -144,9 +144,9 @@ func _serialize_journal() -> Dictionary:
 
 func _deserialize_journal(data: Dictionary) -> void:
 	for key in data:
-		if NarrativeManager.journal.has(key):
-			NarrativeManager.journal[key].unlocked = data[key].unlocked
-			NarrativeManager.journal[key].timestamp = data[key].timestamp
+		if get_node("/root/NarrativeManager").journal.has(key):
+			get_node("/root/NarrativeManager").journal[key].unlocked = data[key].unlocked
+			get_node("/root/NarrativeManager").journal[key].timestamp = data[key].timestamp
 
 func _serialize_game_flags() -> Dictionary:
 	# Global game state flags
@@ -163,25 +163,25 @@ func _deserialize_game_flags(data: Dictionary) -> void:
 
 func _serialize_settings() -> Dictionary:
 	return {
-		"master_volume": AudioManager.master_volume,
-		"music_volume": AudioManager.music_volume,
-		"sfx_volume": AudioManager.sfx_volume,
-		"voice_volume": AudioManager.voice_volume,
-		"ambient_volume": AudioManager.ambient_volume,
-		"mouse_sensitivity": InputManager.mouse_sensitivity,
-		"invert_y": InputManager.invert_y,
+		"master_volume": get_node("/root/AudioManager").master_volume,
+		"music_volume": get_node("/root/AudioManager").music_volume,
+		"sfx_volume": get_node("/root/AudioManager").sfx_volume,
+		"voice_volume": get_node("/root/AudioManager").voice_volume,
+		"ambient_volume": get_node("/root/AudioManager").ambient_volume,
+		"mouse_sensitivity": get_node("/root/InputManager").mouse_sensitivity,
+		"invert_y": get_node("/root/InputManager").invert_y,
 		"subtitles": true,
 		"language": "en"
 	}
 
 func _deserialize_settings(data: Dictionary) -> void:
-	AudioManager.set_master_volume(data.get("master_volume", 1.0))
-	AudioManager.set_music_volume(data.get("music_volume", 0.7))
-	AudioManager.set_sfx_volume(data.get("sfx_volume", 1.0))
-	AudioManager.set_voice_volume(data.get("voice_volume", 1.0))
-	AudioManager.set_ambient_volume(data.get("ambient_volume", 0.6))
-	InputManager.set_mouse_sensitivity(data.get("mouse_sensitivity", 1.0))
-	InputManager.set_invert_y(data.get("invert_y", false))
+	get_node("/root/AudioManager").set_master_volume(data.get("master_volume", 1.0))
+	get_node("/root/AudioManager").set_music_volume(data.get("music_volume", 0.7))
+	get_node("/root/AudioManager").set_sfx_volume(data.get("sfx_volume", 1.0))
+	get_node("/root/AudioManager").set_voice_volume(data.get("voice_volume", 1.0))
+	get_node("/root/AudioManager").set_ambient_volume(data.get("ambient_volume", 0.6))
+	get_node("/root/InputManager").set_mouse_sensitivity(data.get("mouse_sensitivity", 1.0))
+	get_node("/root/InputManager").set_invert_y(data.get("invert_y", false))
 
 func _save_to_slot(slot: int, data: Dictionary) -> void:
 	var file = FileAccess.open("user://saves/save_slot_" + str(slot) + ".save", FileAccess.WRITE)
