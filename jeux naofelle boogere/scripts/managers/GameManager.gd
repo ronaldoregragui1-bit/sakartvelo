@@ -15,7 +15,7 @@ var player: CharacterBody3D
 var current_checkpoint: Node3D
 
 func _ready() -> void:
-	SaveManager.load_game()
+	get_node("/root/SaveManager").load_game()
 
 func change_state(new_state: GameState) -> void:
 	if current_state == new_state:
@@ -26,13 +26,13 @@ func change_state(new_state: GameState) -> void:
 	match new_state:
 		GameState.PLAYING:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-			Time.time_scale = 1.0
+			Engine.time_scale = 1.0
 		GameState.PAUSED, GameState.JOURNAL:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-			Time.time_scale = 0.0
+			Engine.time_scale = 0.0
 		GameState.DIALOGUE, GameState.CUTSCENE:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-			Time.time_scale = 1.0
+			Engine.time_scale = 1.0
 		GameState.GAME_OVER, GameState.VICTORY:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
@@ -43,8 +43,8 @@ func start_new_game() -> void:
 	change_state(GameState.PLAYING)
 	chapter_changed.emit(current_chapter)
 	objective_updated.emit(current_objective)
-	SaveManager.new_game()
-	NarrativeManager.start_chapter(current_chapter)
+	get_node("/root/SaveManager").new_game()
+	get_node("/root/NarrativeManager").start_chapter(current_chapter)
 
 func continue_game() -> void:
 	is_new_game = false
@@ -55,13 +55,13 @@ func continue_game() -> void:
 func set_objective(objective: String) -> void:
 	current_objective = objective
 	objective_updated.emit(objective)
-	SaveManager.save_checkpoint(current_chapter, current_objective, player.global_position if player else Vector3.ZERO)
+	get_node("/root/SaveManager").save_checkpoint(current_chapter, current_objective, player.global_position if player else Vector3.ZERO)
 
 func advance_chapter() -> void:
 	current_chapter += 1
 	chapter_changed.emit(current_chapter)
-	NarrativeManager.start_chapter(current_chapter)
-	SaveManager.save_checkpoint(current_chapter, current_objective, player.global_position if player else Vector3.ZERO)
+	get_node("/root/NarrativeManager").start_chapter(current_chapter)
+	get_node("/root/SaveManager").save_checkpoint(current_chapter, current_objective, player.global_position if player else Vector3.ZERO)
 
 func trigger_game_over(reason: String) -> void:
 	change_state(GameState.GAME_OVER)
@@ -81,7 +81,7 @@ func respawn_at_checkpoint() -> void:
 	if current_checkpoint and player:
 		player.global_position = current_checkpoint.global_position
 		player.velocity = Vector3.ZERO
-		AudioManager.play_sfx("respawn")
+		get_node("/root/AudioManager").play_sfx("respawn")
 
 func toggle_pause() -> void:
 	if current_state == GameState.PLAYING:
